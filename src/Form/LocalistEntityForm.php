@@ -185,6 +185,18 @@ class LocalistEntityForm extends EntityForm {
       '#description' => $this->t('Mapping: field machine name for the localist event id.'),
       '#required' => FALSE,
     ];
+    $form['localist_unique_id_field_name'] = [
+      '#type' => 'select',
+      '#title' => $this->t('Localist unique ID field'),
+      '#default_value' => $localist_pull->localist_unique_id_field_name,
+      '#options' => [
+        'event_id' => $this->t('Event ID'),
+        'event_instance_id' => $this->t('Event Instance ID'),
+      ],
+      '#maxlength' => 255,
+      '#description' => $this->t('Mapping: field machine name for the localist event unique id.'),
+      '#required' => FALSE,
+    ];
     $form['localist_url_field_name'] = [
       '#type' => 'textfield',
       '#title' => $this->t('Localist URL field'),

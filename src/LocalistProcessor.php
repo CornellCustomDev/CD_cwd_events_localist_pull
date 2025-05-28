@@ -98,7 +98,12 @@ class LocalistProcessor {
       switch ($fieldname) {
         case $this->config->get('localist_id_field_name'):
           $conf_id = $this->config->id;
-          $new_array[$this->config->get('localist_id_field_name')] = $conf_id . $event['event']['id'];
+          $localist_unique_id_field_name = $this->config->get('localist_unique_id_field_name');
+          if($localist_unique_id_field_name != "event_instance_id") {
+            $new_array[$this->config->get('localist_id_field_name')] = $conf_id . $event['event']['id'];
+          } else {
+            $new_array[$this->config->get('localist_id_field_name')] = $conf_id . $event['event']['event_instances']['0']['event_instance']['id'];
+          }
           break;
         case $this->config->get('localist_date_field_name'):
           if (!is_null($event['event']['event_instances']['0']['event_instance']['start'])) {

@@ -36,6 +36,7 @@ use Drupal\cwd_events_localist_pull\LocalistInterface;
  *     "localist_relative_date",
  *     "event_machine_name",
  *     "localist_id_field_name",
+ *     "localist_unique_id_field_name",
  *     "localist_url_field_name",
  *     "localist_location_field_name",
  *     "localist_date_field_name",
@@ -127,6 +128,12 @@ class LocalistConfig extends ConfigEntityBase implements LocalistInterface {
    * @var string
    */
   public $localist_id_field_name;
+
+  /**
+   *  localist unique id field
+   */
+   public $localist_unique_id_field_name;
+
   /**
    * The localist_pull entity url.
    *
