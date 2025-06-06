@@ -381,9 +381,15 @@ class LocalistProcessor {
         }
         \Drupal::logger('localist_pull')->notice("process page $current_page of $total_pages");
         if (!empty($events)) {
+          $localist_unique_id_field_name = $this->config->get('localist_unique_id_field_name') ?? "";
           foreach ($events as $event) {
             $localist_data_array = $this->get_localist_event_data($event, $this->create_node_create_array());
-            $existing_event = $this->get_node_by_localist_id($search_field_name, $event['event']['id']);
+            if($localist_unique_id_field_name != "event_instance_id") {
+              $event_lookup_id = $event['event']['id'];
+            } else {
+              $event_lookup_id = $event['event']['event_instances']['0']['event_instance']['id'];
+            }
+            $existing_event = $this->get_node_by_localist_id($search_field_name, $event_lookup_id);
             if (empty($existing_event)) {
               $node = Node::create(
                 $localist_data_array
