@@ -35,6 +35,9 @@ cwd_events_localist_pull.localist_pull.*:
     localist_id_field_name:
       type: string
       label: 'Localist event ID'
+    localist_unique_id_field_name:
+      type: string
+      label: 'Localist unique event ID'
     localist_url_field_name:
       type: string
       label: 'Localist event URL'
